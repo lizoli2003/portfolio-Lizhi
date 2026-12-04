@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Effet de survol pour l'image qui apparaît au milieu (optionnel) */
+        .project-item:hover .project-year {
+            transform: translateX(10px);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white text-black font-['Switzer_Variable',sans-serif]">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 left-0 w-full px-12 py-10 z-50 flex justify-between items-center bg-white/80 backdrop-blur-sm">
+        <a href="index.html" class="text-[18px] hover:opacity-50 transition-opacity">
+            [retour au portfolio]
+        </a>
+        <p class="text-[18px] font-light">@lizhiolivierfontaine</p>
+    </nav>
+
+    <main class="pt-48 pb-20 px-12 max-w-6xl mx-auto">
+        
+        <!-- TITRE DE LA PAGE -->
+        <header class="mb-20">
+    
+            <h2 class="text-[40px] font-medium tracking-tight">Mes projets</h2>
+        </header>
+
+        <!-- LISTE DES PROJETS -->
+        <section class="border-t border-black/10">
+            
+            <!-- Projet 1 -->
+            <a href="projet-1.html" class="project-item group flex items-baseline justify-between py-8 border-b border-black/10 hover:bg-gray-50 transition-colors px-4">
+                <div class="flex items-baseline gap-8">
+                    <span class="text-[14px] opacity-30 font-mono">01</span>
+                    <h3 class="text-[32px] md:text-[50px] leading-none tracking-tighter group-hover:italic transition-all">La symphonie des aurores</h3>
+                </div>
+                <div class="project-year text-[18px] opacity-40 transition-all duration-300">
+                    2024
+                </div>
+            </a>
+
+            <!-- Projet 2 -->
+            <a href="page01.html" class="project-item group flex items-baseline justify-between py-8 border-b border-black/10 hover:bg-gray-50 transition-colors px-4">
+                <div class="flex items-baseline gap-8">
+                    <span class="text-[14px] opacity-30 font-mono">02</span>
+                    <h3 class="text-[32px] md:text-[50px] leading-none tracking-tighter group-hover:italic transition-all">Au gré des saisons</h3>
+                </div>
+                <div class="project-year text-[18px] opacity-40 transition-all duration-300">
+                    2026
+                </div>
+            </a>
+
+            <!-- Projet 5 -->
+            <a href="page01.html" class="project-item group flex items-baseline justify-between py-8 border-b border-black/10 hover:bg-gray-50 transition-colors px-4">
+                <div class="flex items-baseline gap-8">
+                    <span class="text-[14px] opacity-30 font-mono">03</span>
+                    <h3 class="text-[32px] md:text-[50px] leading-none tracking-tighter group-hover:italic transition-all">Nyctophobie</h3>
+                </div>
+                <div class="project-year text-[18px] opacity-40 transition-all duration-300">
+                    2024
+                </div>
+            </a>
+
+            <!-- Projet 7 -->
+            <a href="page01.html" class="project-item group flex items-baseline justify-between py-8 border-b border-black/10 hover:bg-gray-50 transition-colors px-4">
+                <div class="flex items-baseline gap-8">
+                    <span class="text-[14px] opacity-30 font-mono">04</span>
+                    <h3 class="text-[32px] md:text-[50px] leading-none tracking-tighter group-hover:italic transition-all">En attendant l'été</h3>
+                </div>
+                <div class="project-year text-[18px] opacity-40 transition-all duration-300">
+                    2026
+                </div>
+            </a>
+
+            <!-- Projet 8 -->
+            <a href="page01.html" class="project-item group flex items-baseline justify-between py-8 border-b border-black/10 hover:bg-gray-50 transition-colors px-4">
+                <div class="flex items-baseline gap-8">
+                    <span class="text-[14px] opacity-30 font-mono">05</span>
+                    <h3 class="text-[32px] md:text-[50px] leading-none tracking-tighter group-hover:italic transition-all">Magazine Images</h3>
+                </div>
+                <div class="project-year text-[18px] opacity-40 transition-all duration-300">
+                    2024
+                </div>
+            </a>
+
+        </section>
+
+        <!-- LIEN CONTACT -->
+        <footer class="mt-32">
+            <a href="contact.html" class="text-[24px]  hover:opacity-50 transition-opacity">
+                Parlons design
+            </a>
+        </footer>
+    </main>
+
+</body>
+</html>

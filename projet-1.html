@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La symphonie des aurores</title>
+    
+    <!-- Bibliothèques (on garde Tailwind pour la mise en page rapide) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Ton fichier CSS pour les polices Switzer -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-black font-['Switzer_Variable',sans-serif]">
+
+    <!-- BARRE DE NAVIGATION (Retour) -->
+    <nav class="fixed top-0 left-0 w-full px-12 py-10 z-50 flex justify-between items-center mix-blend-difference text-white">
+        <a href="index.html" class="text-[18px] hover:opacity-50 transition-opacity">
+            [retour au portfolio]
+        </a>
+        <p class="text-[18px] font-light">@lizhiolivierfontaine</p>
+    </nav>
+
+    <!-- HEADER DU PROJET -->
+    <main class="pt-40 px-12 flex flex-col items-center w-full">
+
+    <!-- On ajoute 'text-center' pour le texte et 'mx-auto' par sécurité -->
+    <header class="max-w-4xl mb-24 text-center mx-auto">
+        <h1 class="text-[clamp(40px,8vw,100px)] leading-[1] tracking-tighter mb-8 uppercase font-medium">
+            La symphonie <br> des aurores
+        </h1>
+    
+            
+     </header>       
+
+        <section class="grid grid-cols-1 gap-12 pb-40">
+    <!-- On passe le fond en noir, on isole le rendu, et on force le mix-blend à normal -->
+    <div class="w-full bg-black aspect-video overflow-hidden isolate mix-blend-normal">
+        <video 
+            src="Images/symphonie02.mp4" 
+            controls 
+            preload="auto"
+            class="w-full h-full object-cover will-change-transform">
+            Votre navigateur ne supporte pas la lecture de vidéos.
+        </video>
+
+    </div>
+</section>
+
+<div class="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-16 w-full items-start pb-64 text-[18px]">
+    
+    <!-- COLONNE GAUCHE : LES CRÉDITS -->
+    <div class="flex flex-col gap-6">
+        <div>
+            <p class="opacity-50 mb-1">[année]</p>
+            <p>2024</p>
+        </div>
+        <div>
+            <p class="opacity-50 mb-1">[crédits]</p>
+            <p>Réalisé dans le cadre du cours</p>
+            <p>DES4213 | Audio-visuel : Conception</p>
+            <p>École de design de l'UQAM</p>
+        </div>
+    </div>
+
+    <!-- COLONNE DROITE : LE CONCEPT (Plus proche de la gauche) -->
+    <div class="max-w-xl">
+        <p class="opacity-50 mb-1">[concept]</p>
+        <p class="leading-relaxed">
+            Le générique d'ouverture de La Symphonie des Aurores aborde la nature, l'art, la musique, la rencontre, l'exploration à travers un voyage dans un paysage polaire entrecroisé par des aurores boréales. 
+            <br><br>
+            En premier lieu, nous sommes plongés dans un univers où l'inspiration est absente. Le personnage central, perdu dans le vide créatif, est symbolisé par l'absence de couleur. Ensuite, les ondes sonores se confondent aux ondulations des aurores boréales et aux motifs naturels polaires, créant une collision visuelle et sonore. Cette interaction illustre la connexion tangible entre l'art et la nature, où chaque onde sonore influence directement le comportement des ondes lumineuses. 
+            <br><br>
+            De plus, le fil conducteur est la rencontre entre deux mondes faisant naître de plus en plus d'ondes sonores amorçant une transformation du visuel. Elle est illustrée par un changement progressif de couleurs, passant du monochrome à des éclats vibrants et colorés. Finalement, le visuel abstrait est méditatif et poétique. Il invite à une introspection sur l'interconnexion entre la nature et l'art.
+        </p>
+    </div>
+    
+</div>
+
+    </main>
+
+    <!-- BAS DE PAGE (CRÉDITS) -->
+    <footer class="w-full px-12 py-16 border-t border-gray-100 font-regular text-[16px]">
+    <!-- Changement ici : Suppression de max-w-5xl et mx-auto pour s'étendre sur toute la largeur des marges px-12 -->
+    <div class="w-full flex flex-col md:flex-row justify-between items-start gap-8">
+        
+        <!-- Bloc gauche : Crédits principaux -->
+      
+
+        <!-- Bloc du milieu : Mentions ou remerciements optionnels -->
+        <div class="flex flex-col gap-2">
+            <p class="font-medium uppercase tracking-tight"> </p>
+            <p class="opacity-60 max-w-xs"></p>
+        </div>
+
+        <!-- Bloc droit : Copyright / Date -->
+        <div class="md:text-right flex flex-col gap-2">
+            <p class="font-medium uppercase tracking-tight"> </p>
+            <p class="opacity-60">© 2026 — Tous droits réservés.</p>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

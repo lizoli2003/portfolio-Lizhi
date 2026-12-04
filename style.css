@@ -1,0 +1,56 @@
+ /* Utilise Switzer Variable comme tu l'avais défini */
+body {
+    font-family: 'Switzer Variable', sans-serif;
+    min-height: 100vh;
+    color: rgb(117, 117, 117);
+}
+
+h1 {
+    font-family: 'Switzer Variable', sans-serif;
+    font-weight: 500;
+    color: rgb(117, 117, 117);
+}
+
+title {
+    font-family: 'Switzer Variable', sans-serif;
+    font-weight: 300;
+    color: rgb(117, 117, 117);
+}
+
+/* Optionnel : ajoute un flou léger derrière les cartes pour que le texte reste lisible */
+#canvas div {
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.05));
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#proximity-orbit {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.orbit-item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    will-change: transform;
+    z-index: 5;
+}
+
+.orbit-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0px;
+    pointer-events: none;
+    user-select: none;
+    transition: transform 0.25s ease;
+}

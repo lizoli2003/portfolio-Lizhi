@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyctophobie</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .magnetic-carousel-container {
+            width: 100%;
+            min-height: 540px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: visible;
+        }
+
+        .magnetic-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .magnetic-backdrop.is-open {
+            pointer-events: auto;
+        }
+
+        .magnetic-bar {
+            flex: none;
+            overflow: hidden;
+            cursor: pointer;
+            will-change: width, height;
+            position: relative;
+            z-index: 25;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .magnetic-bar.is-open {
+            z-index: 30;
+        }
+    </style>
+</head>
+<body class="bg-white text-black font-['Switzer_Variable',sans-serif]">
+
+    <nav class="fixed top-0 left-0 w-full px-12 py-10 z-50 flex justify-between items-center mix-blend-difference text-white">
+        <a href="index.html" class="text-[18px] hover:opacity-50 transition-opacity">
+            [retour au portfolio]
+        </a>
+        <p class="text-[18px] font-light">@lizhiolivierfontaine</p>
+    </nav>
+
+    <main class="pt-40 px-12 w-full">
+        <header class="max-w-4xl mb-24 text-center mx-auto">
+            <h1 class="text-[clamp(40px,8vw,100px)] leading-[1] tracking-tighter mb-8 uppercase font-medium">
+                Nyctophobie
+            </h1>
+        </header>       
+
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-y-12 md:gap-x-24 w-full items-start pb-40 text-[1rem]">
+            
+            <!-- Colonne gauche : infos du projet (inchangée) -->
+            <div class="flex flex-col gap-12 md:sticky md:top-32 h-auto">
+                
+                <div class="flex flex-col gap-6">
+                    <div>
+                        <p class="opacity-50 mb-1">[année]</p>
+                        <p>2024</p>
+                    </div>
+                    <div>
+                        <p class="opacity-50 mb-1">[crédits]</p>
+                        <p>Réalisé dans le cadre du cours</p>
+                        <p>DES2215 | Photographie : lumière naturelle</p>
+                        <p>École de design de l'UQAM</p>
+                    </div>
+                
+                </div>
+
+                <div class="w-full">
+                    <p class="opacity-50 mb-1">[concept]</p>
+                    <p class="leading-normal text-left">
+                        Nyctophobie est un projet qui aborde la peur de nuit et de l'obscurité des êtres humains. En premier lieu, j'ai utilisé une collection de photographies de couches de soleil qui ont été capturées au parc Mousette, à Aylmer, durant l'été. Ensuite, chaque coucher de soleil a été projeté à différents endroits obscurs de Montréal. Mon but était de prendre l'aspect réconfortant des couchers de soleil afin de rendre la nuit moins angoissante. Pour compléter mon projet, j’ai confectionné un livre dans le but de renforcer ce concept. Au fil des pages noires, une photographie est insérée comme, si à travers l’obscurité de la nuit, un coucher de soleil y était, en guise de réconfort.    
+                        
+                    </p>
+                </div>
+            </div>
+
+            <!-- Colonne droite : Magnetic Carousel avec les images du projet -->
+            <section class="w-full flex items-center justify-center md:sticky md:top-32">
+                <div id="magnetic-carousel" class="magnetic-carousel-container"></div>
+            </section>
+            
+        </div>
+    </main>
+
+    <script>
+        const PROJECT_IMAGES = [
+            { src: "Images/nyctophobie01.jpg", alt: "Vue d'ensemble" },
+            { src: "Images/nyctophobie02.jpg", alt: "Détail" },
+            { src: "Images/nyctophobie03.jpg", alt: "Détail" },
+            { src: "Images/nyctophobie04.jpg", alt: "Autre vue" },
+            { src: "Images/nyctophobie06.jpg", alt: "Autre vue" },
+            { src: "Images/nyctophobie07.jpg", alt: "Autre vue" },
+            { src: "Images/nyctophobie 08.jpeg", alt: "Autre vue" },
+            
+        ];
+
+        const EASE_PRESETS = {
+            linear: "linear",
+            easeIn: "ease-in",
+            easeOut: "ease-out",
+            easeInOut: "ease-in-out"
+        };
+
+        function parseTransition(t) {
+            const dur = Math.max(0.05, (t && t.duration) || 0.3);
+            let ease = "cubic-bezier(0.44, 0, 0.56, 1)";
+            if (t && Array.isArray(t.ease) && t.ease.length === 4) {
+                ease = `cubic-bezier(${t.ease.join(", ")})`;
+            } else if (t && typeof t.ease === "string" && EASE_PRESETS[t.ease]) {
+                ease = EASE_PRESETS[t.ease];
+            } else if (t && t.type === "spring") {
+                ease = "cubic-bezier(0.34, 1.56, 0.64, 1)";
+            }
+            return { dur, ease };
+        }
+
+        class MagneticCarousel {
+            constructor(container, userProps = {}) {
+                this.container = container;
+                this.props = {
+                    images: PROJECT_IMAGES,
+                    collapsedWidth: 64,
+                    hoverWidth: 190,
+                    collapsedHeight: 380,
+                    hoverHeight: 430,
+                    openSize: 520,
+                    gap: 10,
+                    influence: 200,
+                    blur: 2,
+                    transition: { type: "tween", duration: 0.3, ease: "easeInOut" },
+                    ...userProps
+                };
+
+                this.items = this.props.images;
+                this.count = this.items.length;
+
+                this.targets = this.items.map(() => 0);
+                this.currents = this.items.map(() => 0);
+                this.openIndex = null;
+                this.closing = false;
+                this.rafId = 0;
+                this.closeTimer = null;
+                this.bars = [];
+
+                this.init();
+            }
+
+            init() {
+                this.container.innerHTML = "";
+                this.container.style.gap = `${this.props.gap}px`;
+
+                this.backdrop = document.createElement("div");
+                this.backdrop.className = "magnetic-backdrop";
+                this.backdrop.addEventListener("click", () => this.close());
+                this.container.appendChild(this.backdrop);
+
+                this.bars = this.items.map((img, i) => {
+                    const bar = document.createElement("div");
+                    bar.className = "magnetic-bar bg-gray-100";
+
+                    if (img && img.src) {
+                        bar.style.backgroundImage = `url("${img.src}")`;
+                    }
+
+                    bar.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        if (this.openIndex === i) {
+                            this.close();
+                        } else {
+                            this.openItem(i);
+                        }
+                    });
+
+                    this.container.appendChild(bar);
+                    return bar;
+                });
+
+                this.container.addEventListener("mousemove", (e) => this.onMove(e));
+                this.container.addEventListener("mouseleave", () => this.onLeave());
+
+                this.renderBars("none");
+            }
+
+            startLoop() {
+                if (this.rafId) return;
+
+                const step = () => {
+                    let moving = false;
+                    for (let i = 0; i < this.currents.length; i++) {
+                        const tgt = this.targets[i] ?? 0;
+                        const d = tgt - this.currents[i];
+                        if (Math.abs(d) > 0.001) {
+                            this.currents[i] += d * 0.2;
+                            moving = true;
+                        } else {
+                            this.currents[i] = tgt;
+                        }
+                    }
+
+                    this.renderBars("none");
+                    this.rafId = moving ? requestAnimationFrame(step) : 0;
+                };
+
+                this.rafId = requestAnimationFrame(step);
+            }
+
+            setTargetFromCursor(clientX) {
+                const rect = this.container.getBoundingClientRect();
+                const cx = clientX - rect.left;
+                const { collapsedWidth, gap, influence } = this.props;
+                const n = this.items.length;
+
+                const totalBase = n * collapsedWidth + (n - 1) * gap;
+                const startX = (rect.width - totalBase) / 2;
+
+                this.targets = this.items.map((_, i) => {
+                    const center = startX + i * (collapsedWidth + gap) + collapsedWidth / 2;
+                    const dist = Math.abs(cx - center);
+                    const f = Math.max(0, 1 - dist / influence);
+                    return f * f * (3 - 2 * f);
+                });
+
+                this.startLoop();
+            }
+
+            onMove(e) {
+                if (this.openIndex !== null) return;
+                this.setTargetFromCursor(e.clientX);
+            }
+
+            onLeave() {
+                if (this.openIndex !== null) return;
+                this.targets = this.items.map(() => 0);
+                this.startLoop();
+            }
+
+            openItem(index) {
+                this.openIndex = index;
+                this.backdrop.classList.add("is-open");
+                const { dur, ease } = parseTransition(this.props.transition);
+                const openEase = `width ${dur}s ${ease}, height ${dur}s ${ease}, filter ${dur}s ${ease}, opacity ${dur}s ${ease}`;
+                this.renderBars(openEase);
+            }
+
+            close() {
+                this.targets = this.items.map(() => 0);
+                this.currents = this.items.map(() => 0);
+                this.closing = true;
+                this.openIndex = null;
+                this.backdrop.classList.remove("is-open");
+
+                const { dur, ease } = parseTransition(this.props.transition);
+                const openEase = `width ${dur}s ${ease}, height ${dur}s ${ease}, filter ${dur}s ${ease}, opacity ${dur}s ${ease}`;
+                this.renderBars(openEase);
+
+                clearTimeout(this.closeTimer);
+                this.closeTimer = setTimeout(() => {
+                    this.closing = false;
+                    this.renderBars("none");
+                }, dur * 1000);
+            }
+
+            sizeFor(i) {
+                const {
+                    collapsedWidth,
+                    hoverWidth,
+                    collapsedHeight,
+                    hoverHeight,
+                    openSize
+                } = this.props;
+
+                if (this.openIndex !== null) {
+                    return i === this.openIndex
+                        ? { width: openSize, height: openSize }
+                        : { width: collapsedWidth, height: collapsedHeight };
+                }
+
+                const f = this.currents[i] ?? 0;
+                return {
+                    width: collapsedWidth + (hoverWidth - collapsedWidth) * f,
+                    height: collapsedHeight + (hoverHeight - collapsedHeight) * f
+                };
+            }
+
+            renderBars(transitionCss) {
+                const { blur } = this.props;
+                const activeTransition = (this.openIndex !== null || this.closing)
+                    ? transitionCss
+                    : "none";
+
+                this.bars.forEach((bar, i) => {
+                    const { width, height } = this.sizeFor(i);
+                    const isOpen = this.openIndex === i;
+                    const blurred = this.openIndex !== null && !isOpen;
+
+                    bar.style.width = `${width}px`;
+                    bar.style.height = `${height}px`;
+                    bar.style.transition = activeTransition;
+                    bar.style.filter = blurred ? `blur(${blur}px)` : "none";
+                    bar.style.opacity = blurred ? "0.6" : "1";
+                    bar.classList.toggle("is-open", isOpen);
+                });
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const carouselEl = document.getElementById("magnetic-carousel");
+            if (carouselEl) {
+                new MagneticCarousel(carouselEl, {
+                    images: PROJECT_IMAGES,
+                    collapsedWidth: 70,
+                    hoverWidth: 190,
+                    collapsedHeight: 500,
+                    hoverHeight: 430,
+                    openSize: 600,
+                    gap: 10,
+                    influence: 200,
+                    blur: 0
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

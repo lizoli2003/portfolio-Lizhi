@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lizhi Olivier-Fontaine</title>
+
+    <!-- Bibliothèques -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Tes fichiers -->
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-gray-100 overflow-hidden h-screen w-screen relative">
+
+    <!-- COUCHE 0 : ORBITE EN ARRIÈRE-PLAN (cartes cliquables, centre traversable) -->
+    <div id="proximity-orbit" class="fixed inset-0 z-0 pointer-events-none"></div>
+
+    <!-- COUCHE 1 : HEADER ET HERO CENTRÉ -->
+    <main class="relative z-10 pointer-events-none h-screen w-full">
+
+        <!-- HEADER -->
+        <header class="fixed top-0 left-0 px-16 pt-6 pb-10 w-full pointer-events-auto mix-blend-difference text-white z-20">
+            <div class="flex items-center justify-between relative">
+                <div class="z-10">
+                    <p class="text-black text-[18px] font-light">@lizhiolivierfontaine</p>
+                </div>
+                <div class="absolute left-1/2 -translate-x-1/2">
+                    <p class="text-black text-xl font-medium tracking-tight">[Portfolio]</p>
+                </div>
+                <nav class="flex items-center gap-10 z-10">
+                    <a href="projets.html" class="text-black hover:opacity-60 transition-opacity">[projets]</a>
+                    <a href="contact.html" class="text-black hover:opacity-60 transition-opacity">[contact]</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- TITRE HERO CENTRÉ AU MILIEU DE L'ORBITE -->
+        <section class="h-full w-full flex items-center justify-center px-6 text-[#4f4f4f]">
+            <h1 class="flex flex-col font-medium items-center justify-center text-center text-[clamp(2rem,8vw,6rem)] leading-[1.08] tracking-tight sm:tracking-[-4px]">
+                <span class="block">design</span>
+                <span class="block">art</span>
+                <span class="block">événement</span>
+            </h1>
+        </section>
+
+    </main>
+
+</body>
+</html>
+
